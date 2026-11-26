@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuCraft — Zero-Research Menu Launch Studio</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFDF9;
+      --surface-muted: #F3ECE2;
+      --surface-hover: #EDE3D5;
+      --ink: #1F1A17;
+      --ink-muted: #655950;
+      --ink-subtle: #8E8075;
+      --border: #E4D9CA;
+      --border-strong: #CBBBA7;
+      --accent: #C45335;
+      --accent-hover: #A94227;
+      --accent-soft: #F9EAE5;
+      --sage: #2F6849;
+      --sage-soft: #E5F1EA;
+      --amber: #A66A14;
+      --amber-soft: #FBF1DF;
+      --danger: #B33939;
+      --danger-soft: #FAE8E8;
+      --shadow-sm: 0 1px 2px rgba(31, 26, 23, 0.05);
+      --shadow-md: 0 6px 20px rgba(31, 26, 23, 0.07);
+      --shadow-lg: 0 14px 36px rgba(31, 26, 23, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFDF9;
+    }
+
+    .btn-sage:hover {
+      filter: brightness(0.92);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .badge-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 110px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Intake Panel */
+    .hero-header {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-header p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    .engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .dot.ai {
+      background: var(--accent);
+    }
+
+    .intake-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-right: 4px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .preset-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .prompt-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-input {
+      flex: 1;
+      min-width: 260px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .prompt-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .chip.sage.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .intake-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pantry-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .pantry-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      font-size: 13px;
+    }
+
+    .pantry-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Results Section */
+    .results-section {
+      margin-top: 26px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .results-header h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .kits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .kits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 740px) {
+      .kits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Launch Kit Card */
+    .kit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .kit-card.in-roster {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 2px var(--sage-soft), var(--shadow-md);
+    }
+
+    .kit-top {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF5ED 100%);
+    }
+
+    .kit-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kit-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .match-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .kit-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag.diet {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: transparent;
+    }
+
+    .tag.allergen {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .kit-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .kit-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .block-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+    }
+
+    /* Economics Box */
+    .econ-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .econ-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .econ-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 4px;
+    }
+
+    .econ-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .econ-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    .fc-healthy { color: var(--sage); }
+    .fc-watch { color: var(--amber); }
+    .fc-high { color: var(--danger); }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Copy Box */
+    .copy-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .copy-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    /* Prep & Pantry */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .prep-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
+
+    .prep-stat span {
+      display: block;
+      font-size: 10px;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .prep-stat strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ing-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .ing-list li {
+      margin-bottom: 2px;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .steps-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Pantry Fit Bar */
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage) 0%, #4E936D 100%);
+    }
+
+    .pantry-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Upsell Box */
+    .upsell-box {
+      background: var(--accent-soft);
+      border: 1px solid #EBCAC0;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .upsell-box strong {
+      color: var(--accent-hover);
+    }
+
+    .kit-footer {
+      margin-top: auto;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kit-footer .btn-main {
+      flex: 1;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+      margin-top: 24px;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    /* Roster View */
+    .roster-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .roster-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      font-weight: 700;
+    }
+
+    .summary-card .value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .summary-card .sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .roster-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .roster-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .roster-item h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin: 0 0 4px;
+    }
+
+    /* Sticky Roster Profit Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      background: var(--ink);
+      color: var(--bg);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 20px;
+    }
+
+    .sticky-bar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sticky-stats {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .sticky-stat strong {
+      font-family: var(--font-mono);
+      color: #F6C6A5;
+      margin-left: 4px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(31, 26, 23, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .field {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .field input, .field select {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Sheet */
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .topbar, .sticky-bar, .no-print, #studio-view, #roster-view, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+        padding: 16px;
+      }
+      .print-dish {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-title">MenuCraft</div>
+          <div class="brand-sub">Zero-research Menu Launch Kits for independent kitchens</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="seg-group" aria-label="View switcher">
+          <button class="seg-btn active" id="nav-studio" onclick="switchView('studio')">Launch Studio</button>
+          <button class="seg-btn" id="nav-roster" onclick="switchView('roster')">
+            My Menu Roster <span class="badge-count" id="roster-count-badge">0</span>
+          </button>
+        </div>
+
+        <div class="seg-group" aria-label="Currency selector">
+          <button class="seg-btn active" data-curr="INR" onclick="setCurrency('INR')">₹</button>
+          <button class="seg-btn" data-curr="USD" onclick="setCurrency('USD')">$</button>
+          <button class="seg-btn" data-curr="EUR" onclick="setCurrency('EUR')">€</button>
+          <button class="seg-btn" data-curr="GBP" onclick="setCurrency('GBP')">£</button>
+        </div>
+
+        <button class="btn btn-sm" onclick="openSettings()">
+          <span class="dot" id="engine-dot"></span>
+          <span id="settings-btn-label">Engine: Offline</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container no-print">
+    <!-- STUDIO VIEW -->
+    <section id="studio-view" class="view active">
+      <div class="hero-header">
+        <div>
+          <h1>Add profitable dishes without the guesswork.</h1>
+          <p>Tap your kitchen constraints or pick a quick scenario below. You’ll get <strong>3 side-by-side Menu Launch Kits</strong> with food cost %, price sliders, prep SOPs, allergens, and menu copy ready to drop into your roster.</p>
+        </div>
+        <div class="engine-pill" id="engine-status-pill">
+          <span class="dot" id="engine-pill-dot"></span>
+          <span id="engine-pill-text">Instant Culinary Engine Active</span>
+        </div>
+      </div>
+
+      <div class="intake-card">
+        <div class="preset-row">
+          <span class="preset-label">Quick Presets:</span>
+          <button class="preset-chip" onclick="applyPreset('brunch', this)">Weekend Brunch Special</button>
+          <button class="preset-chip" onclick="applyPreset('barbite', this)">High-Margin Bar Bite</button>
+          <button class="preset-chip" onclick="applyPreset('zerowaste', this)">Zero-Waste Lunch</button>
+          <button class="preset-chip" onclick="applyPreset('vegancafe', this)">Vegan Café Crowd-Pleaser</button>
+          <button class="preset-chip" onclick="applyPreset('comfortdinner', this)">Chef’s Comfort Dinner</button>
+        </div>
+
+        <div class="prompt-bar">
+          <input
+            id="free-prompt"
+            class="prompt-input"
+            type="text"
+            placeholder='Describe what you need (e.g. "2 high-margin vegan lunches using our existing fryer" or "monsoon comfort starter")'
+          />
+          <button class="btn btn-primary" id="generate-btn" onclick="generateLaunchKits()">
+            Generate 3 Launch Kits
+          </button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-block">
+            <span class="filter-label">Cuisine / Concept</span>
+            <div class="chip-wrap" id="filter-cuisine"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label">Meal Period</span>
+            <div class="chip-wrap" id="filter-period"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label">Price Tier</span>
+            <div class="chip-wrap" id="filter-tier"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label">Dietary Tags</span>
+            <div class="chip-wrap" id="filter-diet"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label">Equipment Available</span>
+            <div class="chip-wrap" id="filter-equip"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label">Prep Skill &amp; Max Ticket Time</span>
+            <div class="chip-wrap" id="filter-prep"></div>
+          </div>
+        </div>
+
+        <div class="intake-footer">
+          <div class="pantry-input-wrap">
+            <span class="filter-label" style="white-space:nowrap;">Walk-In Ingredients:</span>
+            <input
+              id="pantry-input"
+              class="pantry-input"
+              type="text"
+              placeholder="Optional: e.g. paneer, sourdough, chickpeas, avocado, sesame"
+            />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Reset Filters</button>
+            <button class="btn btn-primary" onclick="generateLaunchKits()">Generate 3 Launch Kits</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty / Ready State before first generation -->
+      <div id="pre-generate-state" class="empty-state">
+        <h3>Ready when your kitchen is.</h3>
+        <p style="max-width:560px; margin:0 auto 16px;">
+          Choose a <strong>Quick Preset</strong> above, tap your station &amp; dietary filters, or type a quick request and click <strong>Generate 3 Launch Kits</strong>.
+        </p>
+        <button class="btn btn-primary" onclick="applyPreset('brunch', document.querySelector('.preset-chip'))">
+          Try "Weekend Brunch Special" Now
+        </button>
+      </div>
+
+      <!-- Side-by-side 3 Launch Kits -->
+      <div id="results-section" class="results-section" style="display:none;">
+        <div class="results-header">
+          <div>
+            <h2>3 Menu Launch Kits</h2>
+            <div class="results-meta" id="results-meta"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="shuffleAllKits()">Shuffle Next 3 Ideas</button>
+          </div>
+        </div>
+        <div class="kits-grid" id="kits-grid"></div>
+      </div>
+    </section>
+
+    <!-- ROSTER VIEW -->
+    <section id="roster-view" class="view">
+      <div class="roster-toolbar">
+        <div>
+          <h1 style="font-family:var(--font-serif); margin:0 0 4px; font-size:28px;">My Menu Roster</h1>
+          <div class="brand-sub">Saved dishes persisted locally in your browser. Adjust prices, copy POS text, or print your kitchen sheet.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="copyAllRosterText()">Copy Menu Copy</button>
+          <button class="btn btn-sm" onclick="exportCSV()">Export CSV</button>
+          <button class="btn btn-sm" onclick="exportJSON()">Export JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="printRosterSheet()">Print Prep &amp; Costing Sheet</button>
+        </div>
+      </div>
+
+      <div class="roster-summary-grid" id="roster-summary-grid"></div>
+
+      <div class="preset-row" style="border-bottom:none; padding-bottom:8px; margin-bottom:8px;">
+        <span class="preset-label">Filter by Period:</span>
+        <div class="chip-wrap" id="roster-period-filter"></div>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-muted);">
+          <label for="covers-per-day">Est. covers/dish/week:</label>
+          <input id="covers-per-day" type="number" min="1" max="1000" value="35" style="width:68px; padding:4px 7px; border:1px solid var(--border-strong); border-radius:7px; background:var(--surface);" onchange="renderRoster()" />
+        </div>
+      </div>
+
+      <div id="roster-list" class="roster-list"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Roster Profit Summary Bar -->
+  <footer class="sticky-bar no-print">
+    <div class="sticky-bar-inner">
+      <div class="sticky-stats">
+        <div class="sticky-stat">Roster Dishes:<strong class="tabular" id="bar-count">0</strong></div>
+        <div class="sticky-stat">Avg Food Cost:<strong class="tabular" id="bar-fc">—</strong></div>
+        <div class="sticky-stat">Avg Gross Margin:<strong class="tabular" id="bar-margin">—</strong></div>
+        <div class="sticky-stat">Est. Weekly Gross Profit:<strong class="tabular" id="bar-weekly">—</strong></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.22); color:#FFFDF9;" onclick="switchView('roster')">
+          Open Roster &amp; Exports
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Settings Modal (BYO API Key) -->
+  <div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeSettings()">
+    <div class="modal">
+      <h2>Generation Engine Settings</h2>
+      <p style="margin:0; font-size:13px; color:var(--ink-muted);">
+        MenuCraft works 100% offline out-of-the-box with its built-in culinary engine. Optionally add a Gemini or OpenAI API key (stored only in your browser’s <code>localStorage</code>) to generate live custom dishes from your prompt.
+      </p>
+
+      <div class="field">
+        <label for="ai-provider">Engine Mode</label>
+        <select id="ai-provider">
+          <option value="offline">Offline Culinary Engine (Zero API Key)</option>
+          <option value="gemini">Live AI — Google Gemini (gemini-2.5-flash)</option>
+          <option value="openai">Live AI — OpenAI (gpt-4o-mini)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ai-key">API Key (only needed for Live AI)</label>
+        <input id="ai-key" type="password" placeholder="Paste Gemini or OpenAI key..." />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="clearAISettings()">Reset to Offline</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="closeSettings()">Cancel</button>
+          <button class="btn btn-primary btn-sm" onclick="saveAISettings()">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-only Prep & Costing Sheet -->
+  <section id="print-sheet" class="print-only"></section>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRENCY & STATE
+    // =========================================================================
+    const CURRENCIES = {
+      INR: { symbol: "₹", rate: 1, step: 10, decimals: 0 },
+      USD: { symbol: "$", rate: 0.042, step: 0.5, decimals: 2 },
+      EUR: { symbol: "€", rate: 0.038, step: 0.5, decimals: 2 },
+      GBP: { symbol: "£", rate: 0.034, step: 0.5, decimals: 2 }
+    };
+
+    const FILTERS = {
+      cuisine: ["All", "Bistro", "Modern Indian", "Café & Bakery", "Pan-Asian", "Mediterranean", "Bar Bites"],
+      period: ["All", "Brunch", "Lunch", "Dinner", "Bar / Small Plates", "All-Day Café", "Dessert"],
+      tier: ["All", "Budget", "Mid-Range", "Premium"],
+      diet: ["Veg", "Vegan", "Gluten-Free", "Dairy-Free", "High-Protein"],
+      equip: ["Grill / Plancha", "Deep Fryer", "Oven / Combi", "Wok / Induction", "Cold Station"],
+      prep: ["Easy (Line Cook)", "Moderate (Sous-Chef)", "≤ 8 min", "≤ 15 min", "≤ 25 min"]
+    };
+
+    const PRESETS = {
+      brunch: {
+        label: "Weekend Brunch Special",
+        cuisine: "Café & Bakery",
+        period: "Brunch",
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        equip: ["Grill / Plancha", "Oven / Combi"],
+        prep: ["≤ 15 min"],
+        pantry: "sourdough, eggs, avocado, chilli oil, herbs",
+        prompt: "Weekend brunch crowd-pleaser with strong beverage upsell"
+      },
+      barbite: {
+        label: "High-Margin Bar Bite",
+        cuisine: "Bar Bites",
+        period: "Bar / Small Plates",
+        tier: "Budget",
+        diet: [],
+        equip: ["Deep Fryer", "Wok / Induction"],
+        prep: ["Easy (Line Cook)", "≤ 8 min"],
+        pantry: "potatoes, corn, chilli, garlic, parmesan",
+        prompt: "Fast shareable bar snack under 8 minutes with under 25% food cost"
+      },
+      zerowaste: {
+        label: "Zero-Waste Lunch",
+        cuisine: "Bistro",
+        period: "Lunch",
+        tier: "Mid-Range",
+        diet: [],
+        equip: ["Grill / Plancha", "Cold Station"],
+        prep: ["Easy (Line Cook)", "≤ 15 min"],
+        pantry: "roast chicken, greens, sourdough, pickled onion, lemon",
+        prompt: "Cross-utilize prep trimmings into a crisp high-margin lunch"
+      },
+      vegancafe: {
+        label: "Vegan Café Crowd-Pleaser",
+        cuisine: "Mediterranean",
+        period: "All-Day Café",
+        tier: "Mid-Range",
+        diet: ["Vegan", "Dairy-Free"],
+        equip: ["Oven / Combi", "Cold Station"],
+        prep: ["Easy (Line Cook)", "≤ 15 min"],
+        pantry: "chickpeas, tahini, flatbread, roasted veg, herbs",
+        prompt: "Vegan all-day bowl or tartine that non-vegans also order"
+      },
+      comfortdinner: {
+        label: "Chef's Comfort Dinner",
+        cuisine: "Modern Indian",
+        period: "Dinner",
+        tier: "Premium",
+        diet: [],
+        equip: ["Wok / Induction", "Oven / Combi"],
+        prep: ["Moderate (Sous-Chef)", "≤ 25 min"],
+        pantry: "paneer, butter, tomato, garlic, cream, naan",
+        prompt: "Signature comfort entree that travels well and anchors dinner check average"
+      }
+    };
+
+    // =========================================================================
+    // 2. CURATED CULINARY DATASET (Base figures in INR; cleanly scaled across currencies)
+    // =========================================================================
+    const DISH_CATALOG = [
+      {
+        id: "whipped-ricotta-hot-honey-tartine",
+        title: "Whipped Ricotta & Chilli-Honey Tartine",
+        cuisine: "Café & Bakery",
+        periods: ["Brunch", "All-Day Café"],
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        allergens: ["Dairy", "Gluten"],
+        equip: ["Grill / Plancha", "Oven / Combi"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 8,
+        station: "Garde Manger / Toast",
+        basePriceInr: 420,
+        baseCostInr: 96,
+        pantryScore: 91,
+        pantryReason: "Uses house sourdough ends, house chilli oil, and lemon—zero single-use perishables.",
+        ingredients: ["2 thick slices sourdough", "90g whipped ricotta + cream", "15g spiced wildflower honey", "Pistachio dukkah & lemon zest", "Micro-herbs / arugula"],
+        prepSteps: ["Char sourdough on flat-top with clarified butter (2 min).", "Pipe whipped ricotta in swooshes using pre-batched squeeze bag.", "Drizzle warm chilli-honey, scatter dukkah and dressed greens."],
+        copy: {
+          casual: "Charred country sourdough piled with airy whipped ricotta, warm chilli-honey, and toasted pistachio crunch.",
+          upscale: "Artisanal levain tartine layered with house-whipped sheep's milk ricotta, wildflower chilli honey, and crushed pistachio dukkah.",
+          punchy: "Crispy sourdough. Cloud-soft ricotta. Hot honey drizzle. Brunch, solved."
+        },
+        upsell: "Pair with Iced Dirty Matcha or Cold Brew Tonic (+₹240 / ~78% margin)"
+      },
+      {
+        id: "masala-shakshuka-skillet",
+        title: "Smoky Masala Shakshuka Skillet",
+        cuisine: "Modern Indian",
+        periods: ["Brunch", "Breakfast", "Lunch"],
+        tier: "Mid-Range",
+        diet: ["Veg", "Gluten-Free"],
+        allergens: ["Eggs", "Dairy"],
+        equip: ["Wok / Induction", "Oven / Combi"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 12,
+        station: "Sauté / Hot Line",
+        basePriceInr: 460,
+        baseCostInr: 108,
+        pantryScore: 89,
+        pantryReason: "Built on existing makhani/tomato base sauce, eggs, and coriander stems.",
+        ingredients: ["200ml spiced roasted tomato base", "2 pasture eggs", "30g crumbled paneer or feta", "Charred pav or sourdough", "Coriander & toasted cumin butter"],
+        prepSteps: ["Simmer pre-batched tomato-pepper base in cast-iron skillet.", "Crack in 2 eggs, cover/finish in combi oven 4 min until whites set.", "Finish with crumbled paneer, cumin oil, and warm bread."],
+        copy: {
+          casual: "Two baked eggs nestled in a smoky spiced tomato-pepper skillet with crumbled paneer and warm buttered bread.",
+          upscale: "Slow-simmered charred tomato and Kashmiri chilli ragout crowned with baked farm eggs, aged feta, and cumin-browned butter.",
+          punchy: "Bubbling skillet, runny yolk, bold masala heat—built for dipping."
+        },
+        upsell: "Add extra Garlic Butter Pav (+₹90) or Masala Chai Latte (+₹180)"
+      },
+      {
+        id: "crispy-corn-togarashi-ribs",
+        title: "Crispy Corn Ribs & Lime-Togarashi Mayo",
+        cuisine: "Bar Bites",
+        periods: ["Bar / Small Plates", "All-Day Café"],
+        tier: "Budget",
+        diet: ["Veg", "Gluten-Free", "Dairy-Free"],
+        allergens: ["Sesame", "Egg (Mayo)"],
+        equip: ["Deep Fryer"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 6,
+        station: "Fryer",
+        basePriceInr: 310,
+        baseCostInr: 62,
+        pantryScore: 94,
+        pantryReason: "Sweet corn holds 5+ days chilled; spices & mayo base already live on fryer station.",
+        ingredients: ["2 ears sweet corn quartered lengthwise", "Togarashi + smoked paprika dust", "45g yuzu/lime aioli", "Scallion curls & toasted sesame"],
+        prepSteps: ["Pre-quarter corn cobs during AM prep and hold cold.", "Drop in 190°C fryer 3.5 min until curled and blistered.", "Toss in warm seasoning bowl; plate over swipe of lime aioli."],
+        copy: {
+          casual: "Curled sweet corn ribs flash-fried crisp, dusted with smoky chilli spice, and served with zesty lime mayo.",
+          upscale: "Flash-crisped sweet corn ribs glazed in shichimi togarashi butter with charred lime emulsion and toasted sesame.",
+          punchy: "Crunch, sweet-heat, zero cutlery needed. Your table's fastest disappearing plate."
+        },
+        upsell: "Pair with Craft Lager Pitcher or Yuzu Gin Spritz (+₹450)"
+      },
+      {
+        id: "loaded-togarashi-lotus-chips",
+        title: "Lotus Stem & Curry Leaf Crisp Nachos",
+        cuisine: "Bar Bites",
+        periods: ["Bar / Small Plates", "Lunch"],
+        tier: "Budget",
+        diet: ["Vegan", "Gluten-Free", "Dairy-Free"],
+        allergens: ["None"],
+        equip: ["Deep Fryer"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 5,
+        station: "Fryer",
+        basePriceInr: 330,
+        baseCostInr: 69,
+        pantryScore: 90,
+        pantryReason: "Dry-brined lotus stem chips store 3 days in airtight tubs; zero ticket waste.",
+        ingredients: ["140g thin-sliced lotus stem", "Crispy fried curry leaves", "Tamarind-date glaze drizzle", "Pickled shallots & green chilli"],
+        prepSteps: ["Flash-fry par-cooked lotus slices 90 sec until glass-crisp.", "Toss with chaat-chilli dust and fried curry leaves.", "Drizzle tamarind glaze and scatter pickled shallots."],
+        copy: {
+          casual: "Ultra-crisp lotus stem chips tossed with fried curry leaves, tangy tamarind drizzle, and pickled shallots.",
+          upscale: "Paper-thin crisp lotus root layered with blistered curry leaf, aged tamarind reduction, and pickled shallot.",
+          punchy: "Loud crunch, bright tang, 100% plant-based bar magic."
+        },
+        upsell: "Pair with Kokum Cooler or Smokey Mezcal Highball (+₹390)"
+      },
+      {
+        id: "herbed-chicken-panzanella-bowl",
+        title: "Charred Chicken & Crouton Panzanella",
+        cuisine: "Bistro",
+        periods: ["Lunch", "Dinner"],
+        tier: "Mid-Range",
+        diet: ["High-Protein", "Dairy-Free"],
+        allergens: ["Gluten"],
+        equip: ["Grill / Plancha", "Cold Station"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 11,
+        station: "Grill + Salad",
+        basePriceInr: 490,
+        baseCostInr: 128,
+        pantryScore: 95,
+        pantryReason: "Turns day-old sourdough into high-value garlic croutons & uses house grilled chicken prep.",
+        ingredients: ["140g herb-marinated grilled chicken thigh", "60g torn toasted sourdough croutons", "Heirloom tomato & cucumber", "Basil-shallot red wine vinaigrette"],
+        prepSteps: ["Sear pre-marinated chicken thigh on plancha (6 min); rest & slice.", "Toss torn croutons, tomato, and greens in vinaigrette so bread drinks juices.", "Top with warm sliced chicken and cracked black pepper."],
+        copy: {
+          casual: "Juicy grilled herb chicken over crisp garden tomatoes, garlic sourdough croutons, and tangy basil vinaigrette.",
+          upscale: "Char-grilled free-range chicken paillard tossed with blistered heirloom tomatoes, rustic levain croutons, and shallot vinaigrette.",
+          punchy: "Warm charred chicken meets juicy tomatoes and crunchy garlic bread."
+        },
+        upsell: "Add Fresh Burrata Scoop (+₹160) or House Lemonade (+₹170)"
+      },
+      {
+        id: "miso-tahini-crispy-chickpea-bowl",
+        title: "Roasted Cauliflower & Miso-Tahini Bowl",
+        cuisine: "Mediterranean",
+        periods: ["Lunch", "All-Day Café", "Dinner"],
+        tier: "Mid-Range",
+        diet: ["Vegan", "Gluten-Free", "Dairy-Free"],
+        allergens: ["Sesame", "Soy"],
+        equip: ["Oven / Combi", "Cold Station"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 10,
+        station: "Oven + Cold",
+        basePriceInr: 440,
+        baseCostInr: 98,
+        pantryScore: 92,
+        pantryReason: "Cauliflower stems & florets roast in batch trays; miso-tahini dressing keeps 7 days.",
+        ingredients: ["180g spiced roasted cauliflower", "70g crispy roasted chickpeas", "Warm quinoa or millet base", "Miso-tahini lemon dressing & herbs"],
+        prepSteps: ["Re-crisp par-roasted cauliflower & chickpeas in combi oven (4 min).", "Spoon warm grain base into wide shallow bowl.", "Swirl miso-tahini dressing, mound veg, finish with herb oil."],
+        copy: {
+          casual: "Caramelized cauliflower and crunchy chickpeas over warm grains with creamy miso-tahini dressing.",
+          upscale: "Blistered cumin-roasted cauliflower and crisp garbanzo over ancient grains with silky white-miso tahini emulsion.",
+          punchy: "Deep umami, roasted crunch, 100% vegan—and meat-lovers devour it too."
+        },
+        upsell: "Add Grilled Halloumi or Avocado (+₹140) + Kombucha (+₹220)"
+      },
+      {
+        id: "harissa-halloumi-flatbread",
+        title: "Hot Harissa Halloumi & Herb Flatbread",
+        cuisine: "Mediterranean",
+        periods: ["Lunch", "Bar / Small Plates", "All-Day Café"],
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        allergens: ["Dairy", "Gluten"],
+        equip: ["Oven / Combi", "Grill / Plancha"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 9,
+        station: "Oven / Plancha",
+        basePriceInr: 450,
+        baseCostInr: 115,
+        pantryScore: 87,
+        pantryReason: "Uses par-baked pizza/naan dough rounds and house pickled red onions.",
+        ingredients: ["1 par-baked stretched flatbread", "90g seared halloumi slices", "Rose harissa & Greek yogurt swirl", "Pickled red onion, mint & pomegranate"],
+        prepSteps: ["Blister flatbread in hot oven (3 min) while searing halloumi on plancha.", "Spread yogurt-harissa base, shingle golden halloumi.", "Top with pickled onions, mint, and pomegranate seeds."],
+        copy: {
+          casual: "Blistered flatbread topped with golden seared halloumi, smoky harissa yogurt, mint, and tangy pickled onions.",
+          upscale: "Wood-blistered flatbread layered with caramelized halloumi, rose harissa labneh, pickled shallot, and fresh mint.",
+          punchy: "Salty squeaky cheese, smoky harissa kick, crisp blistered crust."
+        },
+        upsell: "Pair with Mint Cucumber Cooler (+₹180) or Crisp Pinot Grigio"
+      },
+      {
+        id: "crispy-tofu-dan-dan-noodles",
+        title: "Crispy Tofu & Sesame Dan Dan Noodles",
+        cuisine: "Pan-Asian",
+        periods: ["Lunch", "Dinner"],
+        tier: "Mid-Range",
+        diet: ["Vegan", "Dairy-Free", "High-Protein"],
+        allergens: ["Soy", "Sesame", "Gluten", "Peanuts"],
+        equip: ["Wok / Induction", "Deep Fryer"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 9,
+        station: "Wok",
+        basePriceInr: 430,
+        baseCostInr: 99,
+        pantryScore: 88,
+        pantryReason: "Sauce batch-blends from shelf-stable pantry staples (tahini, soy, chilli oil).",
+        ingredients: ["160g wheat or rice noodles", "100g cornstarch-dusted crispy tofu", "Sesame-chilli-black vinegar tare", "Blanched bok choy & scallion"],
+        prepSteps: ["Flash-fry cubed dusted tofu 3 min; boil pre-portioned noodles 90 sec.", "Ladle warm sesame-chilli tare into serving bowl.", "Toss noodles in tare, crown with crispy tofu and bok choy."],
+        copy: {
+          casual: "Springy noodles tossed in nutty sesame-chilli sauce, topped with crunch-fried tofu and tender greens.",
+          upscale: "Hand-pulled style noodles bathed in toasted sesame and Sichuan chilli tare with crisp-glazed tofu and bok choy.",
+          punchy: "Nutty, numbing, slurpable—and packed with crispy plant protein."
+        },
+        upsell: "Pair with Roasted Oolong Iced Tea (+₹190) or Crispy Edamame (+₹240)"
+      },
+      {
+        id: "gochujang-crispy-cauliflower-bao",
+        title: "Gochujang Crispy Cauliflower Bao (2 pcs)",
+        cuisine: "Pan-Asian",
+        periods: ["Bar / Small Plates", "Lunch", "All-Day Café"],
+        tier: "Budget",
+        diet: ["Vegan", "Dairy-Free"],
+        allergens: ["Gluten", "Soy", "Sesame"],
+        equip: ["Deep Fryer", "Wok / Induction"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 8,
+        station: "Fryer + Steamer",
+        basePriceInr: 360,
+        baseCostInr: 82,
+        pantryScore: 90,
+        pantryReason: "Frozen bao buns steam to order with zero spoilage; glaze keeps 14 days.",
+        ingredients: ["2 steamed lotus-leaf bao buns", "120g tempura cauliflower florets", "Sweet-spicy gochujang glaze", "Quick-pickled cucumber & toasted sesame"],
+        prepSteps: ["Steam frozen bao buns (4 min) while frying battered cauliflower crisp.", "Toss cauliflower in warm gochujang-maple glaze.", "Tuck into fluffy bao with pickled cucumber ribbons and sesame."],
+        copy: {
+          casual: "Pillow-soft steamed bao stuffed with crunchy gochujang-glazed cauliflower and cool pickled cucumber.",
+          upscale: "Cloud-steamed bao buns filled with crisp tempura cauliflower lacquered in gochujang glaze and sesame pickles.",
+          punchy: "Fluffy bun, glassy crunch, sticky Korean heat."
+        },
+        upsell: "Add a 3rd Bao (+₹150) or Ginger Yuzu Soda (+₹190)"
+      },
+      {
+        id: "butter-garlic-paneer-kulcha-tacos",
+        title: "Ghee-Roast Paneer & Slaw Kulcha Tacos",
+        cuisine: "Modern Indian",
+        periods: ["Lunch", "Bar / Small Plates", "Dinner"],
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        allergens: ["Dairy", "Gluten"],
+        equip: ["Grill / Plancha", "Wok / Induction"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 10,
+        station: "Plancha / Tawa",
+        basePriceInr: 410,
+        baseCostInr: 102,
+        pantryScore: 91,
+        pantryReason: "Mini kulchas, paneer cubes, and kachumber slaw mirror core Indian prep lines.",
+        ingredients: ["2 mini charred butter kulchas", "120g Kundapur ghee-roast paneer", "Mint-jalapeño crema", "Crunchy cabbage-radish kachumber"],
+        prepSteps: ["Sear marinated paneer in roasted spice-ghee paste (3 min).", "Warm mini kulchas on buttered plancha until blistered.", "Layer mint crema, ghee-roast paneer, and crisp slaw."],
+        copy: {
+          casual: "Soft charred mini kulchas folded around fiery ghee-roast paneer, cool mint crema, and crunchy slaw.",
+          upscale: "Blistered miniature kulchas cradling Kundapur spiced ghee-roast paneer, cooling mint emulsion, and crisp radish slaw.",
+          punchy: "Bold coastal spice meets street-style taco energy."
+        },
+        upsell: "Pair with Tamarind Margarita or Kokum Fizz (+₹240)"
+      },
+      {
+        id: "smoked-malai-broccoli-steak",
+        title: "Charred Malai Broccoli & Almond Romesco",
+        cuisine: "Modern Indian",
+        periods: ["Dinner", "Bar / Small Plates"],
+        tier: "Mid-Range",
+        diet: ["Veg", "Gluten-Free"],
+        allergens: ["Dairy", "Tree Nuts"],
+        equip: ["Oven / Combi", "Grill / Plancha"],
+        skill: "Moderate (Sous-Chef)",
+        prepMinutes: 14,
+        station: "Grill / Oven",
+        basePriceInr: 480,
+        baseCostInr: 116,
+        pantryScore: 86,
+        pantryReason: "Uses full broccoli florets + shaved stems; romesco holds cleanly for 5 days.",
+        ingredients: ["220g broccoli steak in cardamom-malai marinade", "60g smoky roasted red pepper-almond romesco", "Toasted almond flakes & chives"],
+        prepSteps: ["Blanch broccoli stems/florets in prep; coat in malai marinade.", "Sear flat-side down on hot plancha then finish in combi oven (6 min).", "Plate over warm almond romesco with toasted nuts."],
+        copy: {
+          casual: "Char-grilled creamy spiced broccoli served over smoky roasted pepper-almond sauce and toasted nuts.",
+          upscale: "Caramelized cardamom-malai broccoli steak over charred pepper and toasted almond romesco with herb oil.",
+          punchy: "Rich, smoky, deeply satisfying—a centerpiece veg dish that sells out."
+        },
+        upsell: "Pair with Garlic Naan Flatbread (+₹120) or Oaked Chardonnay"
+      },
+      {
+        id: "brown-butter-miso-mushroom-toast",
+        title: "Brown Butter & Miso Roasted Mushroom Melt",
+        cuisine: "Bistro",
+        periods: ["Brunch", "Lunch", "All-Day Café"],
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        allergens: ["Dairy", "Gluten", "Soy"],
+        equip: ["Grill / Plancha", "Oven / Combi"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 10,
+        station: "Sauté / Plancha",
+        basePriceInr: 440,
+        baseCostInr: 106,
+        pantryScore: 89,
+        pantryReason: "Button + oyster mushrooms roasted in batch; miso butter transforms any bread trim.",
+        ingredients: ["140g roasted mixed mushrooms", "Miso-thyme brown butter", "Gruyère or aged cheddar melt", "Thick sourdough + Dijon swipe"],
+        prepSteps: ["Warm pre-roasted mushrooms in miso brown butter.", "Toast Dijon-brushed sourdough, pile mushrooms & cheese.", "Melt under salamander/oven 2 min until bubbling and golden."],
+        copy: {
+          casual: "Savory miso-butter mushrooms under bubbling melted cheese on golden toasted sourdough.",
+          upscale: "Thyme and white-miso roasted forest mushrooms gratinated with aged gruyère on country levain.",
+          punchy: "Pure umami comfort—crispy edges, molten cheese, savory depth."
+        },
+        upsell: "Pair with Tomato-Basil Cup (+₹160) or Oat Flat White (+₹210)"
+      },
+      {
+        id: "kashmiri-chilli-ghee-butter-chicken-potpie",
+        title: "Butter Chicken Pot Pie with Flaky Paratha Crust",
+        cuisine: "Modern Indian",
+        periods: ["Dinner", "Lunch"],
+        tier: "Premium",
+        diet: ["High-Protein"],
+        allergens: ["Dairy", "Gluten"],
+        equip: ["Oven / Combi", "Wok / Induction"],
+        skill: "Moderate (Sous-Chef)",
+        prepMinutes: 18,
+        station: "Oven / Curry",
+        basePriceInr: 640,
+        baseCostInr: 172,
+        pantryScore: 93,
+        pantryReason: "Reimagines core makhani curry + par-baked flaky paratha sheet into a high-ticket signature.",
+        ingredients: ["200g tandoori chicken in velvety makhani gravy", "1 laminated flaky paratha disc", "Egg-milk wash & nigella seeds", "Pickled pearl onions on side"],
+        prepSteps: ["Ladle hot makhani chicken into oven-safe ceramic ramekin.", "Cap with frozen laminated paratha disc; brush & sprinkle nigella.", "Bake at 210°C for 10 min until puffed and mahogany golden."],
+        copy: {
+          casual: "Rich, smoky butter chicken baked beneath a shatteringly flaky, golden paratha lid.",
+          upscale: "Char-grilled chicken tikka simmered in heirloom tomato makhani, crowned with a hand-laminated nigella paratha dome.",
+          punchy: "Crack open the golden flaky crust into molten butter chicken heaven."
+        },
+        upsell: "Pair with Jeera Mint Chaas (+₹180) or Barrel-Aged Negroni"
+      },
+      {
+        id: "crispy-skin-barramundi-coconut-moilee",
+        title: "Crispy Sea Bass over Coconut Moilee & Curry Oil",
+        cuisine: "Modern Indian",
+        periods: ["Dinner"],
+        tier: "Premium",
+        diet: ["Gluten-Free", "Dairy-Free", "High-Protein"],
+        allergens: ["Fish"],
+        equip: ["Grill / Plancha", "Wok / Induction"],
+        skill: "Moderate (Sous-Chef)",
+        prepMinutes: 16,
+        station: "Sauté / Fish",
+        basePriceInr: 780,
+        baseCostInr: 226,
+        pantryScore: 84,
+        pantryReason: "Coconut moilee base freezes/holds cleanly; pairs with steamed rice or appam.",
+        ingredients: ["170g skin-on sea bass / bhetki fillet", "150ml ginger-turmeric coconut moilee", "Crispy curry leaf & charred lime", "Steamed jasmine or jeera rice"],
+        prepSteps: ["Score fish skin; sear skin-side down on oiled plancha 4 min until crisp.", "Warm coconut moilee gently in sauce pan (do not boil).", "Pour moilee into warm bowl, set fish skin-up, finish with curry oil."],
+        copy: {
+          casual: "Golden-crispy fish fillet resting in a silky, mildly spiced ginger-coconut broth with fragrant curry leaves.",
+          upscale: "Pan-crisped coastal sea bass over delicate turmeric and coconut moilee, finished with blistered curry leaf oil.",
+          punchy: "Glass-crisp skin, velvet coconut broth—light yet unforgettable."
+        },
+        upsell: "Add Flaky Malabar Paratha (+₹110) or Sauvignon Blanc"
+      },
+      {
+        id: "smashed-cucumber-sesame-avocado-toast",
+        title: "Smashed Avocado & Furikake Crunch Toast",
+        cuisine: "Café & Bakery",
+        periods: ["Brunch", "All-Day Café", "Breakfast"],
+        tier: "Mid-Range",
+        diet: ["Vegan", "Dairy-Free"],
+        allergens: ["Gluten", "Sesame"],
+        equip: ["Grill / Plancha", "Cold Station"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 6,
+        station: "Cold / Toast",
+        basePriceInr: 410,
+        baseCostInr: 112,
+        pantryScore: 86,
+        pantryReason: "Fastest 6-minute café ticket; optional poached egg add-on boosts check by 25%.",
+        ingredients: ["1 thick slice toasted country bread", "1/2 ripe avocado smashed with yuzu/lemon", "Pickled radish & cucumber ribbons", "Toasted sesame furikake & chilli crisp"],
+        prepSteps: ["Toast sourdough on dry plancha until crisp outside.", "Smash avocado to order with lemon juice and flaky salt.", "Top with cucumber ribbons, furikake, and chilli crisp."],
+        copy: {
+          casual: "Creamy lemon-smashed avocado on toasted sourdough topped with cool cucumber ribbons and sesame crunch.",
+          upscale: "Whipped Hass avocado and yuzu on charred levain finished with shaved radish, nori furikake, and chilli crisp.",
+          punchy: "6 minutes from order to table. Bright, crunchy, endlessly photo-ready."
+        },
+        upsell: "Add Soft-Poached Egg (+₹80) or Iced Oat Matcha (+₹240)"
+      },
+      {
+        id: "crispy-fish-slider-sriracha-slaw",
+        title: "Tempura Fish Brioche Sliders (2 pcs)",
+        cuisine: "Bar Bites",
+        periods: ["Bar / Small Plates", "Lunch"],
+        tier: "Mid-Range",
+        diet: ["High-Protein"],
+        allergens: ["Fish", "Gluten", "Dairy", "Egg"],
+        equip: ["Deep Fryer", "Grill / Plancha"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 8,
+        station: "Fryer",
+        basePriceInr: 450,
+        baseCostInr: 122,
+        pantryScore: 88,
+        pantryReason: "Uses fish trim/portions, standard burger slaw, and mini brioche buns.",
+        ingredients: ["2 toasted mini brioche buns", "120g beer/soda-battered white fish", "Sriracha-lime tartar sauce", "Crunchy fennel-cabbage slaw"],
+        prepSteps: ["Toast buttered brioche buns on flat-top.", "Dip portioned fish in chilled batter and fry 3.5 min until crisp.", "Swipe tartar, add crisp slaw and hot fish."],
+        copy: {
+          casual: "Two pillowy brioche sliders packed with crunchy golden fish, zesty lime tartar, and crisp slaw.",
+          upscale: "Toasted mini brioche filled with crisp soda-battered catch, yuzu-caper remoulade, and shaved fennel slaw.",
+          punchy: "Hot crunch, soft brioche, bright lime heat."
+        },
+        upsell: "Add Hand-Cut Fries (+₹160) or Pale Ale Pint (+₹380)"
+      },
+      {
+        id: "garlic-butter-udon-mushrooms",
+        title: "Garlicky Butter-Soy Mushroom Udon",
+        cuisine: "Pan-Asian",
+        periods: ["Lunch", "Dinner"],
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        allergens: ["Gluten", "Soy", "Dairy"],
+        equip: ["Wok / Induction"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 8,
+        station: "Wok",
+        basePriceInr: 470,
+        baseCostInr: 118,
+        pantryScore: 90,
+        pantryReason: "Vacuum-packed udon keeps 60 days chilled; zero pasta-water waste.",
+        ingredients: ["200g thick udon noodles", "110g shiitake & button mushrooms", "Garlic-kombu butter + dark soy", "Soft-boiled egg (optional) & scallions"],
+        prepSteps: ["Sear sliced mushrooms in hot wok until browned.", "Toss in blanched udon, garlic butter, and soy-mirin splash.", "Emulsify with 2 tbsp hot broth until glossy; top with scallions."],
+        copy: {
+          casual: "Chewy udon noodles wok-tossed in rich garlic butter, soy, and seared mushrooms.",
+          upscale: "Thick Sanuki udon glazed in caramelized garlic-kombu butter, tamari, and seared forest mushrooms.",
+          punchy: "Silky, garlicky, wok-charred comfort in 8 minutes flat."
+        },
+        upsell: "Add Crispy Chicken Katsu (+₹160) or Yuzu Highball (+₹340)"
+      },
+      {
+        id: "pistachio-rose-tres-leches",
+        title: "Cardamom & Pistachio Tres Leches",
+        cuisine: "Café & Bakery",
+        periods: ["Dessert", "All-Day Café"],
+        tier: "Mid-Range",
+        diet: ["Veg"],
+        allergens: ["Dairy", "Gluten", "Tree Nuts", "Egg"],
+        equip: ["Oven / Combi", "Cold Station"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 3,
+        station: "Pastry / Cold",
+        basePriceInr: 340,
+        baseCostInr: 72,
+        pantryScore: 93,
+        pantryReason: "Baked in full hotel pans and soaked overnight—3-minute cold plate-up during rush.",
+        ingredients: ["1 square vanilla sponge soaked in cardamom 3-milk blend", "Lightly whipped rose-vanilla cream", "Crushed roasted pistachios & dried rose petals"],
+        prepSteps: ["Slice pre-soaked sponge square from cold tray.", "Swoosh chilled whipped cream on top.", "Scatter crushed pistachios and rose petals; serve cold."],
+        copy: {
+          casual: "Ultra-moist sponge cake soaked in sweet cardamom milk, topped with whipped cream and crunchy pistachios.",
+          upscale: "Tender sponge steeped in saffron-cardamom three-milk infusion with Chantilly cream and toasted Iranian pistachio.",
+          punchy: "Zero dry bites. Chilled, creamy, aromatic dessert gold."
+        },
+        upsell: "Pair with Double Espresso (+₹150) or Turkish-Style Coffee"
+      },
+      {
+        id: "burnt-basque-espresso-cheesecake",
+        title: "Espresso-Swirl Burnt Basque Cheesecake",
+        cuisine: "Bistro",
+        periods: ["Dessert", "All-Day Café"],
+        tier: "Mid-Range",
+        diet: ["Veg", "Gluten-Free"],
+        allergens: ["Dairy", "Egg"],
+        equip: ["Oven / Combi", "Cold Station"],
+        skill: "Moderate (Sous-Chef)",
+        prepMinutes: 3,
+        station: "Pastry / Cold",
+        basePriceInr: 380,
+        baseCostInr: 92,
+        pantryScore: 89,
+        pantryReason: "Flourless (naturally GF), bakes in whole rounds, holds 4 days chilled with zero garnish fuss.",
+        ingredients: ["1 slice caramelized Basque cheesecake", "House espresso reduction swirl", "Flaky sea salt & dark chocolate curl"],
+        prepSteps: ["Slice chilled whole cake with hot dry knife.", "Plate with a whisper of flaky salt and espresso caramel.", "Serve at cool room temp for custardy center."],
+        copy: {
+          casual: "Crustless caramelized cheesecake with a molten-creamy espresso center and a pinch of sea salt.",
+          upscale: "Caramelized crustless Basque cheesecake infused with single-origin espresso and Maldon sea salt.",
+          punchy: "Smoky caramel top, custardy espresso heart, naturally gluten-free."
+        },
+        upsell: "Pair with Pour-Over Coffee (+₹210) or Dessert Sherry"
+      },
+      {
+        id: "smoked-paprika-crispy-smashed-potatoes",
+        title: "Crispy Smashed Potatoes & Chimichurri Aioli",
+        cuisine: "Bar Bites",
+        periods: ["Bar / Small Plates", "Dinner", "Lunch"],
+        tier: "Budget",
+        diet: ["Vegan", "Gluten-Free", "Dairy-Free"],
+        allergens: ["None"],
+        equip: ["Deep Fryer", "Oven / Combi"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 6,
+        station: "Fryer / Oven",
+        basePriceInr: 290,
+        baseCostInr: 54,
+        pantryScore: 96,
+        pantryReason: "Baby potatoes + leftover herb stems turned into vibrant chimichurri—under 19% food cost!",
+        ingredients: ["220g boiled & smashed baby potatoes", "Smoked paprika-garlic salt", "Parsley-oregano chimichurri drizzle", "Dairy-free garlic aioli base"],
+        prepSteps: ["Boil & smash baby potatoes in morning prep.", "Drop in fryer or hot deck oven 4–5 min until craggy & crisp.", "Toss with smoked salt; serve over chimichurri & garlic dip."],
+        copy: {
+          casual: "Shatteringly crisp smashed baby potatoes dusted with smoked paprika and paired with bright herb chimichurri.",
+          upscale: "Blistered crushed baby potatoes finished with smoked pimentón, herb chimichurri, and whipped garlic emulsion.",
+          punchy: "19% food cost for you. 100% crispy obsession for the table."
+        },
+        upsell: "Add Grated Aged Parmesan (+₹60) + Craft Draught Beer (+₹360)"
+      },
+      {
+        id: "crispy-chicken-karage-maple-chilli",
+        title: "Crispy Karaage Bites & Chilli-Soy Honey",
+        cuisine: "Pan-Asian",
+        periods: ["Bar / Small Plates", "Dinner"],
+        tier: "Mid-Range",
+        diet: ["Dairy-Free", "High-Protein"],
+        allergens: ["Soy", "Gluten", "Sesame"],
+        equip: ["Deep Fryer"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 7,
+        station: "Fryer",
+        basePriceInr: 420,
+        baseCostInr: 109,
+        pantryScore: 91,
+        pantryReason: "Potato-starch marinated thigh bites fry cleanly in 4 minutes with minimal oil soak.",
+        ingredients: ["160g ginger-soy marinated chicken thigh bites", "Potato starch dredge", "Warm chilli-soy honey glaze", "Shaved cabbage + lemon wedge"],
+        prepSteps: ["Dredge marinated chicken pieces in potato starch.", "Fry at 180°C for 4 min until golden and juicy.", "Mist with chilli-soy honey and serve with crisp cabbage."],
+        copy: {
+          casual: "Juicy Japanese-style fried chicken bites glazed in sticky chilli-soy honey with crisp lemon cabbage.",
+          upscale: "Ginger-marinated crispy chicken karaage lacquered in spicy tamari honey with shaved cabbage and yuzu.",
+          punchy: "Double-crunch outside, juicy inside, sticky-spicy glaze."
+        },
+        upsell: "Pair with Japanese Highball (+₹390) or Cold Asahi/Lager"
+      },
+      {
+        id: "lemon-herb-orzo-white-bean-skillet",
+        title: "One-Pan Lemon Herb Orzo & Crispy Capers",
+        cuisine: "Bistro",
+        periods: ["Dinner", "Lunch"],
+        tier: "Mid-Range",
+        diet: ["Vegan", "Dairy-Free"],
+        allergens: ["Gluten"],
+        equip: ["Wok / Induction", "Cold Station"],
+        skill: "Easy (Line Cook)",
+        prepMinutes: 11,
+        station: "Sauté",
+        basePriceInr: 450,
+        baseCostInr: 96,
+        pantryScore: 92,
+        pantryReason: "Dry orzo & canned cannellini beans have zero spoilage and high perceived bistro value.",
+        ingredients: ["140g par-cooked orzo pasta", "90g creamy white beans", "Preserved lemon, spinach & olive oil", "Crispy fried capers & toasted breadcrumbs"],
+        prepSteps: ["Simmer par-cooked orzo + white beans in veg stock & lemon oil (4 min).", "Wilt baby spinach off-heat to keep bright green.", "Top with crispy capers and garlic pangrattato."],
+        copy: {
+          casual: "Creamy lemon-herb orzo simmered with tender white beans, spinach, and crunchy garlic breadcrumbs.",
+          upscale: "Silky olive-oil emulsion orzo with braised cannellini beans, wilted spinach, crisp capers, and pangrattato.",
+          punchy: "Bright, cozy, creamy without a drop of dairy."
+        },
+        upsell: "Add Seared Prawns (+₹220) or Grilled Chicken (+₹160)"
+      }
+    ];
+
+    // =========================================================================
+    // 3. APP STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_ROSTER_KEY = "menucraft_roster_v1";
+    const STORAGE_SETTINGS_KEY = "menucraft_settings_v1";
+
+    const state = {
+      currency: "INR",
+      view: "studio",
+      filters: {
+        cuisine: "All",
+        period: "All",
+        tier: "All",
+        diet: [],
+        equip: [],
+        prep: []
+      },
+      currentKits: [],
+      candidatePool: [],
+      poolOffset: 0,
+      rosterPeriodFilter: "All",
+      roster: loadJSON(STORAGE_ROSTER_KEY, []),
+      settings: loadJSON(STORAGE_SETTINGS_KEY, { provider: "offline", apiKey: "" })
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveRoster() {
+      localStorage.setItem(STORAGE_ROSTER_KEY, JSON.stringify(state.roster));
+      updateRosterBadges();
+    }
+
+    // =========================================================================
+    // 4. CURRENCY HELPERS
+    // =========================================================================
+    function convertFromInr(inrValue) {
+      const cfg = CURRENCIES[state.currency];
+      const raw = inrValue * cfg.rate;
+      if (cfg.decimals === 0) {
+        return Math.max(10, Math.round(raw / cfg.step) * cfg.step);
+      }
+      return Math.max(1, Math.round(raw / cfg.step) * cfg.step);
+    }
+
+    function formatMoney(inrValue) {
+      const cfg = CURRENCIES[state.currency];
+      const val = convertFromInr(inrValue);
+      return cfg.symbol + (cfg.decimals === 0 ? val.toLocaleString("en-IN") : val.toFixed(2));
+    }
+
+    function setCurrency(curr) {
+      state.currency = curr;
+      document.querySelectorAll("[data-curr]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.curr === curr);
+      });
+      if (state.currentKits.length) renderKits();
+      if (state.view === "roster") renderRoster();
+      updateRosterBadges();
+    }
+
+    // =========================================================================
+    // 5. FILTER UI INITIALIZATION
+    // =========================================================================
+    function initFilters() {
+      renderSingleFilter("filter-cuisine", FILTERS.cuisine, "cuisine");
+      renderSingleFilter("filter-period", FILTERS.period, "period");
+      renderSingleFilter("filter-tier", FILTERS.tier, "tier");
+      renderMultiFilter("filter-diet", FILTERS.diet, "diet", true);
+      renderMultiFilter("filter-equip", FILTERS.equip, "equip", false);
+      renderMultiFilter("filter-prep", FILTERS.prep, "prep", false);
+      updateEngineUI();
+      updateRosterBadges();
+    }
+
+    function renderSingleFilter(containerId, items, key) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => `
+        <button class="chip ${state.filters[key] === item ? "active" : ""}" onclick="toggleSingleFilter('${key}', '${escapeAttr(item)}')">${item}</button>
+      `).join("");
+    }
+
+    function renderMultiFilter(containerId, items, key, isSage) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => `
+        <button class="chip ${isSage ? "sage" : ""} ${state.filters[key].includes(item) ? "active" : ""}" onclick="toggleMultiFilter('${key}', '${escapeAttr(item)}')">${item}</button>
+      `).join("");
+    }
+
+    function toggleSingleFilter(key, val) {
+      state.filters[key] = val;
+      clearPresetHighlights();
+      initFilters();
+    }
+
+    function toggleMultiFilter(key, val) {
+      const arr = state.filters[key];
+      const idx = arr.indexOf(val);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(val);
+      clearPresetHighlights();
+      initFilters();
+    }
+
+    function clearPresetHighlights() {
+      document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
+    }
+
+    function resetFilters() {
+      state.filters = { cuisine: "All", period: "All", tier: "All", diet: [], equip: [], prep: [] };
+      document.getElementById("free-prompt").value = "";
+      document.getElementById("pantry-input").value = "";
+      clearPresetHighlights();
+      initFilters();
+    }
+
+    function applyPreset(presetId, btnEl) {
+      const p = PRESETS[presetId];
+      if (!p) return;
+      state.filters = {
+        cuisine: p.cuisine,
+        period: p.period,
+        tier: p.tier,
+        diet: [...p.diet],
+        equip: [...p.equip],
+        prep: [...p.prep]
+      };
+      document.getElementById("free-prompt").value = p.prompt;
+      document.getElementById("pantry-input").value = p.pantry;
+      initFilters();
+      clearPresetHighlights();
+      if (btnEl) btnEl.classList.add("active");
+      generateLaunchKits();
+    }
+
+    // =========================================================================
+    // 6. SCORING & GENERATION ENGINE (OFFLINE + OPTIONAL LIVE AI)
+    // =========================================================================
+    function scoreDish(dish, promptText, pantryText) {
+      let score = 50;
+      const reasons = [];
+
+      if (state.filters.cuisine !== "All") {
+        if (dish.cuisine === state.filters.cuisine) {
+          score += 26;
+          reasons.push(dish.cuisine);
+        } else {
+          score -= 8;
+        }
+      }
+
+      if (state.filters.period !== "All") {
+        if (dish.periods.includes(state.filters.period)) {
+          score += 24;
+          reasons.push(state.filters.period);
+        } else {
+          score -= 10;
+        }
+      }
+
+      if (state.filters.tier !== "All") {
+        if (dish.tier === state.filters.tier) {
+          score += 14;
+        } else {
+          score -= 5;
+        }
+      }
+
+      if (state.filters.diet.length > 0) {
+        const matchedDiet = state.filters.diet.filter(d => dish.diet.includes(d));
+        if (matchedDiet.length === state.filters.diet.length) {
+          score += 28;
+          reasons.push(matchedDiet.join(" + "));
+        } else {
+          score -= 32 * (state.filters.diet.length - matchedDiet.length);
+        }
+      }
+
+      if (state.filters.equip.length > 0) {
+        const hasEquip = dish.equip.some(eq => state.filters.equip.includes(eq));
+        const allEquipSupported = dish.equip.every(eq => state.filters.equip.includes(eq));
+        if (allEquipSupported) {
+          score += 22;
+          reasons.push("100% station fit");
+        } else if (hasEquip) {
+          score += 6;
+        } else {
+          score -= 26;
+        }
+      }
+
+      if (state.filters.prep.length > 0) {
+        if (state.filters.prep.includes("Easy (Line Cook)") && dish.skill === "Easy (Line Cook)") score += 12;
+        if (state.filters.prep.includes("Moderate (Sous-Chef)") && dish.skill === "Moderate (Sous-Chef)") score += 10;
+        if (state.filters.prep.includes("≤ 8 min")) score += dish.prepMinutes <= 8 ? 16 : -14;
+        if (state.filters.prep.includes("≤ 15 min")) score += dish.prepMinutes <= 15 ? 12 : -10;
+        if (state.filters.prep.includes("≤ 25 min")) score += dish.prepMinutes <= 25 ? 8 : -8;
+      }
+
+      const combinedQuery = (promptText + " " + pantryText).toLowerCase();
+      if (combinedQuery.trim()) {
+        const tokens = combinedQuery.split(/[^a-z0-9]+/).filter(t => t.length > 2);
+        const hay = [
+          dish.title,
+          dish.cuisine,
+          dish.periods.join(" "),
+          dish.diet.join(" "),
+          dish.equip.join(" "),
+          dish.ingredients.join(" "),
+          dish.pantryReason,
+          dish.copy.casual
+        ].join(" ").toLowerCase();
+
+        let hits = 0;
+        tokens.forEach(tok => {
+          if (hay.includes(tok)) hits++;
+          if (tok === "vegan" && !dish.diet.includes("Vegan")) score -= 40;
+          if ((tok === "veg" || tok === "vegetarian") && !dish.diet.includes("Veg") && !dish.diet.includes("Vegan")) score -= 30;
+          if ((tok === "fryer" || tok === "fried" || tok === "crispy") && dish.equip.includes("Deep Fryer")) score += 10;
+          if ((tok === "margin" || tok === "profit" || tok === "cheap") && (dish.baseCostInr / dish.basePriceInr) < 0.25) score += 14;
+          if ((tok === "quick" || tok === "fast") && dish.prepMinutes <= 8) score += 12;
+        });
+        score += Math.min(28, hits * 6);
+      }
+
+      // Bonus for healthy margin & pantry fit
+      const fcPct = (dish.baseCostInr / dish.basePriceInr) * 100;
+      if (fcPct <= 25) score += 8;
+      score += Math.round((dish.pantryScore - 80) * 0.4);
+
+      const matchPct = Math.max(62, Math.min(99, Math.round(64 + (score - 40) * 0.36)));
+      return { dish, score, matchPct, reason: reasons.slice(0, 2).join(" • ") || "High-Margin Fit" };
+    }
+
+    async function generateLaunchKits() {
+      const promptText = document.getElementById("free-prompt").value.trim();
+      const pantryText = document.getElementById("pantry-input").value.trim();
+      const btn = document.getElementById("generate-btn");
+
+      if (state.settings.provider !== "offline" && state.settings.apiKey) {
+        btn.disabled = true;
+        btn.textContent = "Generating AI Kits...";
+        try {
+          const aiDishes = await generateWithLiveAI(promptText, pantryText);
+          if (Array.isArray(aiDishes) && aiDishes.length >= 3) {
+            state.currentKits = aiDishes.slice(0, 3).map(d => hydrateKit(d, 96, "Live AI Custom Fit"));
+            state.candidatePool = [];
+            showResults("Live AI generated 3 custom Menu Launch Kits tailored to your constraints.");
+            btn.disabled = false;
+            btn.textContent = "Generate 3 Launch Kits";
+            return;
+          }
+        } catch (err) {
+          showToast("Live AI fallback → used offline culinary engine (" + err.message + ")");
+        }
+        btn.disabled = false;
+        btn.textContent = "Generate 3 Launch Kits";
+      }
+
+      // Offline ranking
+      const ranked = DISH_CATALOG
+        .map(d => scoreDish(d, promptText, pantryText))
+        .sort((a, b) => b.score - a.score);
+
+      state.candidatePool = ranked;
+      state.poolOffset = 0;
+      state.currentKits = ranked.slice(0, 3).map(r => hydrateKit(r.dish, r.matchPct, r.reason));
+
+      const activeSummary = [];
+      if (state.filters.cuisine !== "All") activeSummary.push(state.filters.cuisine);
+      if (state.filters.period !== "All") activeSummary.push(state.filters.period);
+      if (state.filters.diet.length) activeSummary.push(state.filters.diet.join(", "));
+      if (state.filters.equip.length) activeSummary.push(state.filters.equip.join(" / "));
+
+      const metaMsg = activeSummary.length
+        ? `Matched against: ${activeSummary.join(" • ")}`
+        : "Top balanced high-margin picks across your kitchen capabilities";
+      showResults(metaMsg);
+    }
+
+    function hydrateKit(dish, matchPct, reason) {
+      return {
+        ...JSON.parse(JSON.stringify(dish)),
+        matchPct,
+        reason,
+        tone: "casual",
+        priceInr: dish.basePriceInr,
+        costInr: dish.baseCostInr
+      };
+    }
+
+    function showResults(metaMsg) {
+      document.getElementById("pre-generate-state").style.display = "none";
+      document.getElementById("results-section").style.display = "block";
+      document.getElementById("results-meta").textContent = metaMsg;
+      renderKits();
+      document.getElementById("results-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function shuffleAllKits() {
+      if (!state.candidatePool.length) {
+        generateLaunchKits();
+        return;
+      }
+      state.poolOffset = (state.poolOffset + 3) % state.candidatePool.length;
+      const picks = [];
+      for (let i = 0; i < 3; i++) {
+        const item = state.candidatePool[(state.poolOffset + i) % state.candidatePool.length];
+        picks.push(hydrateKit(item.dish, item.matchPct, item.reason));
+      }
+      state.currentKits = picks;
+      renderKits();
+    }
+
+    function swapSingleKit(index) {
+      if (!state.candidatePool.length) {
+        showToast("Live AI kits can be regenerated with the Generate button.");
+        return;
+      }
+      const shownIds = new Set(state.currentKits.map(k => k.id));
+      const next = state.candidatePool.find(c => !shownIds.has(c.dish.id)) || state.candidatePool[(index + 3) % state.candidatePool.length];
+      state.currentKits[index] = hydrateKit(next.dish, next.matchPct, next.reason);
+      renderKits();
+      showToast("Swapped in: " + next.dish.title);
+    }
+
+    // =========================================================================
+    // 7. RENDER 3 LAUNCH KITS SIDE-BY-SIDE
+    // =========================================================================
+    function renderKits() {
+      const grid = document.getElementById("kits-grid");
+      const rosterIds = new Set(state.roster.map(r => r.id));
+
+      grid.innerHTML = state.currentKits.map((kit, idx) => {
+        const fcPct = (kit.costInr / kit.priceInr) * 100;
+        const marginInr = kit.priceInr - kit.costInr;
+        const fcClass = fcPct <= 28 ? "fc-healthy" : fcPct <= 35 ? "fc-watch" : "fc-high";
+        const inRoster = rosterIds.has(kit.id);
+
+        const minPrice = Math.max(80, Math.round(kit.costInr * 2.1 / 10) * 10);
+        const maxPrice = Math.round(kit.basePriceInr * 1.75 / 10) * 10;
+
+        return `
+          <article class="kit-card ${inRoster ? "in-roster" : ""}">
+            <div class="kit-top">
+              <div class="kit-kicker-row">
+                <span class="kit-kicker">${escapeHtml(kit.cuisine)} • ${escapeHtml(kit.periods[0])}</span>
+                <span class="match-badge">${kit.matchPct}% Fit</span>
+              </div>
+              <h3 class="kit-title">${escapeHtml(kit.title)}</h3>
+              <div class="badge-row">
+                ${kit.diet.map(d => `<span class="tag diet">${escapeHtml(d)}</span>`).join("")}
+                ${kit.allergens.filter(a => a !== "None").map(a => `<span class="tag allergen">Allergen: ${escapeHtml(a)}</span>`).join("")}
+                ${kit.allergens.includes("None") ? `<span class="tag diet">Top-8 Allergen Free</span>` : ""}
+              </div>
+            </div>
+
+            <div class="kit-body">
+              <!-- 1. Economics & Interactive Slider -->
+              <div class="kit-block">
+                <div class="block-head">
+                  <span class="block-title">Pricing &amp; Margin Simulator</span>
+                  <span class="tag">${escapeHtml(kit.tier)}</span>
+                </div>
+                <div class="econ-box">
+                  <div class="econ-metrics">
+                    <div class="econ-cell">
+                      <div class="econ-val tabular" id="kit-price-${idx}">${formatMoney(kit.priceInr)}</div>
+                      <div class="econ-lbl">Menu Price</div>
+                    </div>
+                    <div class="econ-cell">
+                      <div class="econ-val tabular ${fcClass}" id="kit-fc-${idx}">${fcPct.toFixed(1)}%</div>
+                      <div class="econ-lbl">Food Cost %</div>
+                    </div>
+                    <div class="econ-cell">
+                      <div class="econ-val tabular" id="kit-margin-${idx}">${formatMoney(marginInr)}</div>
+                      <div class="econ-lbl">Profit / Plate</div>
+                    </div>
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <span>Adjust Menu Price</span>
+                      <span class="tabular" id="kit-cost-note-${idx}">Est. Food Cost: ${formatMoney(kit.costInr)}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="${minPrice}"
+                      max="${maxPrice}"
+                      step="10"
+                      value="${kit.priceInr}"
+                      oninput="updateKitPrice(${idx}, Number(this.value))"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Menu Copy with 3 Tone Switcher -->
+              <div class="kit-block">
+                <div class="block-head">
+                  <span class="block-title">Menu Copy</span>
+                  <div class="seg-group">
+                    <button class="seg-btn ${kit.tone === "casual" ? "active" : ""}" onclick="setKitTone(${idx}, 'casual')">Casual</button>
+                    <button class="seg-btn ${kit.tone === "upscale" ? "active" : ""}" onclick="setKitTone(${idx}, 'upscale')">Upscale</button>
+                    <button class="seg-btn ${kit.tone === "punchy" ? "active" : ""}" onclick="setKitTone(${idx}, 'punchy')">Punchy</button>
+                  </div>
+                </div>
+                <div class="copy-box">
+                  <p class="copy-text" id="kit-copy-${idx}">“${escapeHtml(kit.copy[kit.tone])}”</p>
+                  <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+                    <button class="btn btn-ghost btn-sm" onclick="copyKitText(${idx})">Copy Title &amp; Description</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Kitchen Prep Summary -->
+              <div class="kit-block">
+                <div class="block-head">
+                  <span class="block-title">Kitchen Prep &amp; Station</span>
+                  <span class="tag">${kit.prepMinutes} min ticket</span>
+                </div>
+                <div class="prep-grid">
+                  <div class="prep-stat"><span>Station</span><strong>${escapeHtml(kit.station)}</strong></div>
+                  <div class="prep-stat"><span>Equipment</span><strong>${escapeHtml(kit.equip.join(", "))}</strong></div>
+                  <div class="prep-stat"><span>Skill Level</span><strong>${escapeHtml(kit.skill)}</strong></div>
+                  <div class="prep-stat"><span>Ticket Speed</span><strong>${kit.prepMinutes} mins</strong></div>
+                </div>
+                <ul class="ing-list">
+                  ${kit.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+                </ul>
+                <ol class="steps-list">
+                  ${kit.prepSteps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+                </ol>
+              </div>
+
+              <!-- 4. Pantry Cross-Utilization -->
+              <div class="kit-block">
+                <div class="block-head">
+                  <span class="block-title">Pantry Cross-Utilization</span>
+                  <strong class="tabular" style="font-size:12px; color:var(--sage);">${kit.pantryScore}/100 Zero-Waste Fit</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="width:${kit.pantryScore}%"></div></div>
+                <p class="pantry-note">${escapeHtml(kit.pantryReason)}</p>
+              </div>
+
+              <!-- 5. Upsell Pairing -->
+              <div class="upsell-box">
+                <strong>Upsell Pairing:</strong> ${escapeHtml(kit.upsell)}
+              </div>
+            </div>
+
+            <div class="kit-footer">
+              <button class="btn btn-sm" onclick="swapSingleKit(${idx})" title="Replace just this card">Remix</button>
+              <button
+                class="btn btn-main ${inRoster ? "btn-sage" : "btn-primary"}"
+                onclick="toggleRosterFromKit(${idx})"
+              >
+                ${inRoster ? "✓ Added to Roster (Update)" : "+ Add to My Roster"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateKitPrice(idx, newPriceInr) {
+      const kit = state.currentKits[idx];
+      kit.priceInr = newPriceInr;
+      const fcPct = (kit.costInr / kit.priceInr) * 100;
+      const marginInr = kit.priceInr - kit.costInr;
+
+      document.getElementById(`kit-price-${idx}`).textContent = formatMoney(kit.priceInr);
+      const fcEl = document.getElementById(`kit-fc-${idx}`);
+      fcEl.textContent = fcPct.toFixed(1) + "%";
+      fcEl.className = "econ-val tabular " + (fcPct <= 28 ? "fc-healthy" : fcPct <= 35 ? "fc-watch" : "fc-high");
+      document.getElementById(`kit-margin-${idx}`).textContent = formatMoney(marginInr);
+
+      const existing = state.roster.find(r => r.id === kit.id);
+      if (existing) {
+        existing.priceInr = newPriceInr;
+        saveRoster();
+      }
+    }
+
+    function setKitTone(idx, tone) {
+      state.currentKits[idx].tone = tone;
+      renderKits();
+    }
+
+    function copyKitText(idx) {
+      const k = state.currentKits[idx];
+      const text = `${k.title} — ${formatMoney(k.priceInr)}\n${k.copy[k.tone]}\n[${k.diet.join(", ") || "House Special"}${k.allergens.filter(a=>a!=="None").length ? " | Contains: " + k.allergens.join(", ") : ""}]`;
+      copyText(text, "Copied menu copy for " + k.title);
+    }
+
+    function toggleRosterFromKit(idx) {
+      const kit = state.currentKits[idx];
+      const existingIdx = state.roster.findIndex(r => r.id === kit.id);
+      if (existingIdx >= 0) {
+        state.roster[existingIdx] = { ...kit };
+        showToast("Updated price & tone in My Roster: " + kit.title);
+      } else {
+        state.roster.push({ ...kit });
+        showToast("Added to My Roster: " + kit.title);
+      }
+      saveRoster();
+      renderKits();
+    }
+
+    // =========================================================================
+    // 8. ROSTER MANAGEMENT, SUMMARY BAR & EXPORTS
+    // =========================================================================
+    function updateRosterBadges() {
+      const count = state.roster.length;
+      document.getElementById("roster-count-badge").textContent = count;
+      document.getElementById("bar-count").textContent = count;
+
+      if (!count) {
+        document.getElementById("bar-fc").textContent = "—";
+        document.getElementById("bar-margin").textContent = "—";
+        document.getElementById("bar-weekly").textContent = "—";
+        return;
+      }
+
+      const avgFc = state.roster.reduce((acc, r) => acc + (r.costInr / r.priceInr) * 100, 0) / count;
+      const avgMarginInr = state.roster.reduce((acc, r) => acc + (r.priceInr - r.costInr), 0) / count;
+      const coversEl = document.getElementById("covers-per-day");
+      const coversPerWeek = coversEl ? Math.max(1, Number(coversEl.value) || 35) : 35;
+      const weeklyProfitInr = state.roster.reduce((acc, r) => acc + (r.priceInr - r.costInr) * coversPerWeek, 0);
+
+      document.getElementById("bar-fc").textContent = avgFc.toFixed(1) + "%";
+      document.getElementById("bar-margin").textContent = formatMoney(avgMarginInr);
+      document.getElementById("bar-weekly").textContent = formatMoney(weeklyProfitInr);
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.getElementById("studio-view").classList.toggle("active", view === "studio");
+      document.getElementById("roster-view").classList.toggle("active", view === "roster");
+      document.getElementById("nav-studio").classList.toggle("active", view === "studio");
+      document.getElementById("nav-roster").classList.toggle("active", view === "roster");
+      if (view === "roster") renderRoster();
+    }
+
+    function renderRoster() {
+      updateRosterBadges();
+      const summaryGrid = document.getElementById("roster-summary-grid");
+      const listEl = document.getElementById("roster-list");
+      const periodFilterEl = document.getElementById("roster-period-filter");
+
+      const allPeriods = ["All", ...new Set(state.roster.flatMap(r => r.periods))];
+      if (!allPeriods.includes(state.rosterPeriodFilter)) state.rosterPeriodFilter = "All";
+
+      periodFilterEl.innerHTML = allPeriods.map(p => `
+        <button class="chip ${state.rosterPeriodFilter === p ? "active" : ""}" onclick="state.rosterPeriodFilter='${escapeAttr(p)}'; renderRoster()">${escapeHtml(p)}</button>
+      `).join("");
+
+      if (!state.roster.length) {
+        summaryGrid.innerHTML = "";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <h3>Your Menu Roster is empty.</h3>
+            <p style="margin:0 0 14px;">Generate Launch Kits in the studio and click <strong>+ Add to My Roster</strong> to build your new menu rollout.</p>
+            <button class="btn btn-primary" onclick="switchView('studio')">Back to Launch Studio</button>
+          </div>
+        `;
+        return;
+      }
+
+      const count = state.roster.length;
+      const avgFc = state.roster.reduce((a, r) => a + (r.costInr / r.priceInr) * 100, 0) / count;
+      const totalMarginPerOrder = state.roster.reduce((a, r) => a + (r.priceInr - r.costInr), 0);
+      const coversPerWeek = Math.max(1, Number(document.getElementById("covers-per-day").value) || 35);
+      const weeklyProfitInr = totalMarginPerOrder * coversPerWeek;
+
+      summaryGrid.innerHTML = `
+        <div class="summary-card">
+          <div class="label">Approved Dishes</div>
+          <div class="value tabular">${count}</div>
+          <div class="sub">Ready for menu rollout</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Roster Avg Food Cost</div>
+          <div class="value tabular ${avgFc <= 28 ? "fc-healthy" : avgFc <= 35 ? "fc-watch" : "fc-high"}">${avgFc.toFixed(1)}%</div>
+          <div class="sub">Target bistro sweet spot: 22–28%</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Avg Gross Margin / Dish</div>
+          <div class="value tabular">${formatMoney(totalMarginPerOrder / count)}</div>
+          <div class="sub">Before labor &amp; overhead</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Projected Weekly Profit</div>
+          <div class="value tabular">${formatMoney(weeklyProfitInr)}</div>
+          <div class="sub">At ${coversPerWeek} orders/dish/week</div>
+        </div>
+      `;
+
+      const filtered = state.rosterPeriodFilter === "All"
+        ? state.roster
+        : state.roster.filter(r => r.periods.includes(state.rosterPeriodFilter));
+
+      listEl.innerHTML = filtered.map(item => {
+        const fcPct = (item.costInr / item.priceInr) * 100;
+        const margin = item.priceInr - item.costInr;
+        return `
+          <div class="roster-item">
+            <div>
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--accent); margin-bottom:2px;">
+                ${escapeHtml(item.periods.join(" / "))} • ${escapeHtml(item.cuisine)} • ${escapeHtml(item.station)}
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p style="margin:0 0 8px; font-size:13px; color:var(--ink-muted); font-style:italic;">“${escapeHtml(item.copy[item.tone || "casual"])}”</p>
+              <div class="badge-row">
+                ${item.diet.map(d => `<span class="tag diet">${escapeHtml(d)}</span>`).join("")}
+                ${item.allergens.filter(a=>a!=="None").map(a => `<span class="tag allergen">${escapeHtml(a)}</span>`).join("")}
+                <span class="tag">${item.prepMinutes} min • Pantry ${item.pantryScore}/100</span>
+              </div>
+            </div>
+
+            <div class="econ-metrics">
+              <div class="econ-cell">
+                <div class="econ-val tabular">${formatMoney(item.priceInr)}</div>
+                <div class="econ-lbl">Price</div>
+              </div>
+              <div class="econ-cell">
+                <div class="econ-val tabular ${fcPct <= 28 ? "fc-healthy" : fcPct <= 35 ? "fc-watch" : "fc-high"}">${fcPct.toFixed(1)}%</div>
+                <div class="econ-lbl">Food Cost</div>
+              </div>
+              <div class="econ-cell">
+                <div class="econ-val tabular">${formatMoney(margin)}</div>
+                <div class="econ-lbl">Profit</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px; align-items:stretch;">
+              <button class="btn btn-sm" onclick="copySingleRoster('${escapeAttr(item.id)}')">Copy POS Text</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="removeFromRoster('${escapeAttr(item.id)}')">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copySingleRoster(id) {
+      const r = state.roster.find(x => x.id === id);
+      if (!r) return;
+      const text = `${r.title} (${formatMoney(r.priceInr)})\n${r.copy[r.tone || "casual"]}`;
+      copyText(text, "Copied " + r.title);
+    }
+
+    function removeFromRoster(id) {
+      state.roster = state.roster.filter(r => r.id !== id);
+      saveRoster();
+      renderRoster();
+      if (state.currentKits.length) renderKits();
+      showToast("Removed from roster");
+    }
+
+    function copyAllRosterText() {
+      if (!state.roster.length) return showToast("Add at least 1 dish to your roster first.");
+      const lines = state.roster.map(r => {
+        const diet = r.diet.length ? ` [${r.diet.join(", ")}]` : "";
+        return `${r.title} — ${formatMoney(r.priceInr)}${diet}\n${r.copy[r.tone || "casual"]}`;
+      });
+      copyText(lines.join("\n\n"), "Copied full menu copy for " + state.roster.length + " dishes");
+    }
+
+    function exportCSV() {
+      if (!state.roster.length) return showToast("Roster is empty.");
+      const headers = ["Title", "Cuisine", "Meal Periods", "Station", "Prep Min", "Currency", "Menu Price", "Est Food Cost", "Food Cost %", "Gross Margin", "Dietary", "Allergens", "Menu Copy", "Upsell"];
+      const rows = state.roster.map(r => {
+        const fcPct = ((r.costInr / r.priceInr) * 100).toFixed(1) + "%";
+        return [
+          r.title, r.cuisine, r.periods.join(" / "), r.station, r.prepMinutes,
+          state.currency, convertFromInr(r.priceInr), convertFromInr(r.costInr), fcPct,
+          convertFromInr(r.priceInr - r.costInr), r.diet.join(", "), r.allergens.join(", "),
+          r.copy[r.tone || "casual"], r.upsell
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      });
+      downloadFile("menucraft-roster.csv", [headers.join(","), ...rows].join("\n"), "text/csv;charset=utf-8;");
+      showToast("Exported menucraft-roster.csv");
+    }
+
+    function exportJSON() {
+      if (!state.roster.length) return showToast("Roster is empty.");
+      downloadFile("menucraft-roster.json", JSON.stringify(state.roster, null, 2), "application/json");
+      showToast("Exported menucraft-roster.json");
+    }
+
+    function printRosterSheet() {
+      if (!state.roster.length) return showToast("Add dishes to your roster before printing.");
+      const sheet = document.getElementById("print-sheet");
+      const today = new Date().toLocaleDateString();
+      sheet.innerHTML = `
+        <div style="border-bottom:2px solid #222; padding-bottom:8px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <h1 style="margin:0; font-family:Georgia,serif; font-size:24px;">Kitchen Prep &amp; Costing Sheet</h1>
+            <div style="font-size:12px; color:#555;">Generated by MenuCraft • ${today} • ${state.roster.length} Menu Items</div>
+          </div>
+          <div style="font-size:12px; font-weight:bold;">Currency: ${state.currency}</div>
+        </div>
+        ${state.roster.map(r => {
+          const fcPct = ((r.costInr / r.priceInr) * 100).toFixed(1);
+          return `
+            <div class="print-dish">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #eee; padding-bottom:6px; margin-bottom:8px;">
+                <strong style="font-size:16px; font-family:Georgia,serif;">${escapeHtml(r.title)}</strong>
+                <span style="font-family:monospace; font-size:13px;">Price: ${formatMoney(r.priceInr)} | Cost: ${formatMoney(r.costInr)} (${fcPct}%) | Margin: ${formatMoney(r.priceInr - r.costInr)}</span>
+              </div>
+              <div style="font-size:12px; margin-bottom:6px;">
+                <strong>Station:</strong> ${escapeHtml(r.station)} (${escapeHtml(r.equip.join(", "))}) •
+                <strong>Ticket:</strong> ${r.prepMinutes} min •
+                <strong>Dietary:</strong> ${escapeHtml(r.diet.join(", ") || "Standard")} •
+                <strong>Allergens:</strong> ${escapeHtml(r.allergens.join(", "))}
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:12px;">
+                <div><strong>Ingredients:</strong><ul style="margin:4px 0 0; padding-left:16px;">${r.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul></div>
+                <div><strong>Prep &amp; Plating Steps:</strong><ol style="margin:4px 0 0; padding-left:16px;">${r.prepSteps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
+              </div>
+              <div style="margin-top:8px; font-size:12px; color:#333;"><strong>Menu Copy:</strong> “${escapeHtml(r.copy[r.tone || "casual"])}”</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+      window.print();
+    }
+
+    // =========================================================================
+    // 9. OPTIONAL LIVE AI GENERATION (GEMINI / OPENAI)
+    // =========================================================================
+    function openSettings() {
+      document.getElementById("ai-provider").value = state.settings.provider || "offline";
+      document.getElementById("ai-key").value = state.settings.apiKey || "";
+      document.getElementById("settings-modal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settings-modal").classList.remove("open");
+    }
+
+    function saveAISettings() {
+      const provider = document.getElementById("ai-provider").value;
+      const apiKey = document.getElementById("ai-key").value.trim();
+      if (provider !== "offline" && !apiKey) {
+        showToast("Please paste an API key or select Offline mode.");
+        return;
+      }
+      state.settings = { provider, apiKey };
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(state.settings));
+      updateEngineUI();
+      closeSettings();
+      showToast(provider === "offline" ? "Switched to Offline Culinary Engine" : "Live AI (" + provider + ") saved");
+    }
+
+    function clearAISettings() {
+      state.settings = { provider: "offline", apiKey: "" };
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(state.settings));
+      updateEngineUI();
+      closeSettings();
+      showToast("Reset to Offline Culinary Engine");
+    }
+
+    function updateEngineUI() {
+      const isAI = state.settings.provider !== "offline" && Boolean(state.settings.apiKey);
+      document.getElementById("engine-dot").classList.toggle("ai", isAI);
+      document.getElementById("engine-pill-dot").classList.toggle("ai", isAI);
+      document.getElementById("settings-btn-label").textContent = isAI ? `Engine: ${state.settings.provider.toUpperCase()}` : "Engine: Offline";
+      document.getElementById("engine-pill-text").textContent = isAI
+        ? `Live AI (${state.settings.provider.toUpperCase()}) + Offline Fallback`
+        : "Instant Culinary Engine Active (Zero API Key)";
+    }
+
+    async function generateWithLiveAI(promptText, pantryText) {
+      const systemPrompt = `You are a culinary consultant & restaurant menu engineer. Return ONLY a valid JSON array of exactly 3 dish objects matching this schema:
+[{
+  "id": "kebab-case-unique-id",
+  "title": "Dish Title",
+  "cuisine": "Bistro | Modern Indian | Café & Bakery | Pan-Asian | Mediterranean | Bar Bites",
+  "periods": ["Lunch"],
+  "tier": "Budget | Mid-Range | Premium",
+  "diet": ["Veg"],
+  "allergens": ["Dairy"],
+  "equip": ["Grill / Plancha"],
+  "skill": "Easy (Line Cook) | Moderate (Sous-Chef)",
+  "prepMinutes": 10,
+  "station": "Station Name",
+  "basePriceInr": 420,
+  "baseCostInr": 105,
+  "pantryScore": 90,
+  "pantryReason": "1-sentence cross-utilization explanation",
+  "ingredients": ["5 concise ingredient bullets with quantities"],
+  "prepSteps": ["3 concise kitchen prep & plating steps"],
+  "copy": {
+    "casual": "1-sentence warm approachable menu description",
+    "upscale": "1-sentence elevated editorial menu description",
+    "punchy": "1-sentence crisp energetic menu description"
+  },
+  "upsell": "Suggested drink or side pairing with estimated price"
+}]`;
+      const userPrompt = `Constraints: Cuisine=${state.filters.cuisine}, MealPeriod=${state.filters.period}, PriceTier=${state.filters.tier}, Dietary=${state.filters.diet.join(",") || "Any"}, Equipment=${state.filters.equip.join(",") || "Any"}, Prep=${state.filters.prep.join(",") || "Any"}, WalkInPantry="${pantryText}", Request="${promptText}". Base prices in INR (realistic independent bistro ₹260-₹850, food cost 20-29%).`;
+
+      if (state.settings.provider === "gemini") {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.settings.apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: systemPrompt + "\n\n" + userPrompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) throw new Error("Gemini HTTP " + res.status);
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+        return JSON.parse(raw);
+      }
+
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + state.settings.apiKey
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt }
+          ],
+          temperature: 0.7
+        })
+      });
+      if (!res.ok) throw new Error("OpenAI HTTP " + res.status);
+      const data = await res.json();
+      const raw = (data?.choices?.[0]?.message?.content || "[]").replace(/```json|```/g, "").trim();
+      return JSON.parse(raw);
+    }
+
+    // =========================================================================
+    // 10. UTILITIES
+    // =========================================================================
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+      } else {
+        fallbackCopy(text, toastMsg);
+      }
+    }
+
+    function fallbackCopy(text, toastMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(toastMsg);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/'/g, "\\'");
+    }
+
+    // Boot
+    initFilters();
+  </script>
+</body>
+</html>
